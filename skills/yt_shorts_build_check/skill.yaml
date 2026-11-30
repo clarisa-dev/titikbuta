@@ -1,0 +1,28 @@
+name: yt_shorts_build_check
+title: YouTube Shorts Build Check
+description: Use when building or rebuilding a YouTube Short with on-screen text, photos or clips to catch overlay overflow, covered faces and cut-off clip payoffs before the full render.
+category: Media
+include_in_prompt: true
+skill_improvement:
+  managed: true
+  status: active
+  evidence_handles:
+  - message:assistant-msg-22e1e9c7-591b-480b-9b62-f8934fb801d8
+  - message:assistant-msg-d53ab1ce-cc4a-4702-bbdb-fe0ad6efcf8a
+  - message:assistant-msg-26eaefcc-c976-4125-9ceb-a769e8f21db1
+  - message:assistant-msg-dea1ae09-8d21-4eb6-bc2e-31f9dd6aa3d2
+  - message:assistant-msg-0c0d8bd9-8618-4e70-a679-078304b0bec4
+  - message:assistant-msg-7c07ea47-6648-451b-9c6f-fbcc8980ca6c
+  - message:assistant-msg-427788ab-347b-454e-926a-5a1235d2abaf
+  - message:assistant-msg-45bde455-ffc2-4e47-8d88-a4cd97a0d576
+  - ~/workspace/custom-skills/yt-shorts/SKILL.md
+  - ~/workspace/custom-skills/yt_publish/SKILL.md
+  measurement:
+    proxy_metric_id: objective_success_rate
+    success_criterion: In the next 30 days, no Shorts package needs a second patch round for overlay overflow, text touching the frame edge, or an overlay covering a face, and at most one package needs a first patch round for those defects, against the 28 Nov 2026 baseline of five packages needing such patches and two needing second rounds.
+    window_days: 30
+  needs_review: false
+  rationale: On 28 Nov 2026 the same defect class forced post-build patches across consecutive Shorts rebuild packages. Closing overlays covered faces in Paket 2 (message:assistant-msg-22e1e9c7-591b-480b-9b62-f8934fb801d8) and covered eyes in Paket 3 (message:assistant-msg-d53ab1ce-cc4a-4702-bbdb-fe0ad6efcf8a). Closing overlay text overflowed in all three Paket 5 videos (message:assistant-msg-26eaefcc-c976-4125-9ceb-a769e8f21db1) and the first patch still left text touching the frame edge (message:assistant-msg-dea1ae09-8d21-4eb6-bc2e-31f9dd6aa3d2). Paket 6 overlay texts overflowed (message:assistant-msg-0c0d8bd9-8618-4e70-a679-078304b0bec4) and the first patch still clipped until widths were recalculated and lines split (message:assistant-msg-7c07ea47-6648-451b-9c6f-fbcc8980ca6c). Paket 7 opening text clipped at the frame edge (message:assistant-msg-427788ab-347b-454e-926a-5a1235d2abaf), and Paket 8 had a clip segment ending before the shot and another segment showing the wrong person (message:assistant-msg-45bde455-ffc2-4e47-8d88-a4cd97a0d576). Verification caught each defect before upload, so nothing defective shipped, but each one cost a rebuild cycle and two packages needed second rounds because fixes were nudged rather than measured. The existing yt_shorts skill covers picking and writing Shorts from a long video, not build preflight, and yt_publish covers publishing and is inside its measurement window until 2026-12-25, so neither carries a measure before render, face safe zone, clip endpoint and raw frame patch verification method. The 120 terminal failures in this window are dominated by browser and login calls tied to user-only sign-in blockers and bare tool failures with no shared documentable mechanism, so no connector change is proposed. This new skill adds the missing preflight and patch verification method only.
+  review_after: 2026-12-29T04:59:07.030377+00:00
+  reviewed_at: 2026-11-29T04:59:07.030377+00:00
+  run_id: sirun_7732886aa7ac4354bf5e2187e2dc4a51

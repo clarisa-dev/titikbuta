@@ -1,0 +1,7 @@
+# Installed for Muse from github.com/Jakeschincariol/youtube-agent-skill (MIT, v1.0.0).
+# Source kept at ~/workspace/youtube-agent-skill-src/repo/ for updates.
+name: yt_package
+title: "YouTube Title and Thumbnail"
+description: "Write and lint the title and thumbnail for a YouTube video as one pairing, checking truncation, duplication and vagueness before publish. Use for \"title ideas\", \"what should I call this\", \"thumbnail text\", \"my CTR is bad\", packaging, or any request to rename or repackage an existing video. Dipakai juga untuk: ide judul, teks thumbnail, CTR rendah, repackage video."
+category: "Media"
+include_in_prompt: false

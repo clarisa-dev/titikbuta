@@ -1,0 +1,22 @@
+name: yt_publish
+title: YouTube Publish and Verify
+description: Upload, schedule, verify and replace a YouTube video in YouTube Studio, checking channel, category and description before upload and distinguishing a finished local file from a live or scheduled upload.
+category: Media
+include_in_prompt: false
+skill_improvement:
+  managed: true
+  status: active
+  evidence_handles:
+  - ~/workspace/custom-skills/yt_publish/SKILL.md
+  - ~/AGENTS.md
+  - ~/MEMORY.md
+  - scheduler_job:upload-minggu9-volkswagen-wamu
+  measurement:
+    proxy_metric_id: objective_success_rate
+    success_criterion: No repeat in the next 30 days of an upload started in a new browser window expecting a sign-in from another window, no login or upload reported done before Studio in that same window shows it, and every publish verified in Studio with Dijadwalkan status and link recorded.
+    window_days: 30
+  needs_review: false
+  rationale: On 25 Nov 2026 a sign-in on profile p3a2415f967be did not travel to two new browser windows on the same profile, and both upload attempts found no session and were redirected to Google sign-in, while the upload then succeeded from the window where the user had signed in. The current yt_publish skill says profiles isolate sessions and to read the channel name in Studio, but it does not state that a sign-in stays in one window, so an agent can open a fresh window on the right profile and still fail, and can wrongly report the login done. Adding the window rule, the direct sign-in requirement for a different window, and the same-window verification rule corrects this distinct publish-step gap. The 120 terminal failures were bare exec, edit and login failures with no shared mechanism, and the render, Whisper, lock and disk quota lessons are already recorded in AGENTS.md, so no other skill is proposed.
+  review_after: 2026-12-25T05:04:15.894296+00:00
+  reviewed_at: 2026-11-25T05:04:15.894296+00:00
+  run_id: sirun_c38897af50c14e4e90134740ae1e9fb1

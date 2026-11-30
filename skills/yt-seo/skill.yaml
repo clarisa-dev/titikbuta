@@ -1,0 +1,7 @@
+# Installed for Muse from github.com/Jakeschincariol/youtube-agent-skill (MIT, v1.0.0).
+# Source kept at ~/workspace/youtube-agent-skill-src/repo/ for updates.
+name: yt_seo
+title: "YouTube SEO"
+description: "Write the description, tags and search-facing text for a YouTube video, aimed at the query a real person types. Use for \"write my description\", \"tags\", \"SEO\", \"help this video get found\", \"nobody is finding this\". Dipakai juga untuk: deskripsi video, tag, SEO YouTube."
+category: "Media"
+include_in_prompt: false

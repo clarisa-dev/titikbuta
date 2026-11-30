@@ -1,0 +1,7 @@
+# Installed for Muse from github.com/Jakeschincariol/youtube-agent-skill (MIT, v1.0.0).
+# Source kept at ~/workspace/youtube-agent-skill-src/repo/ for updates.
+name: yt_chapters
+title: "YouTube Chapters"
+description: "Write YouTube chapters from a transcript, validated against YouTube's own rules so they actually render. Use for \"add chapters\", \"timestamps\", \"break this video into sections\". Dipakai juga untuk: chapter, timestamp video, bagi video jadi bagian."
+category: "Media"
+include_in_prompt: false

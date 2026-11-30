@@ -1,0 +1,7 @@
+# Installed for Muse from github.com/Jakeschincariol/youtube-agent-skill (MIT, v1.0.0).
+# Source kept at ~/workspace/youtube-agent-skill-src/repo/ for updates.
+name: yt_comment
+title: "YouTube Comment Replies"
+description: "Draft replies to YouTube comments in the creator's voice, triaged by which ones are worth answering. Use for \"reply to my comments\", \"handle the comment section\", \"someone asked X\", or a pasted comment thread. Dipakai juga untuk: balas komentar YouTube, kelola kolom komentar."
+category: "Media"
+include_in_prompt: false
