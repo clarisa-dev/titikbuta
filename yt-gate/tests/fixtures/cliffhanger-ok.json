@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "video_id": "v1",
+  "youtube_id": null,
+  "channel": "courtsideculturetv",
+  "format": "short",
+  "short_mode": "cliffhanger",
+  "stage": "preflight",
+  "topic": "uji",
+  "sources": [
+    "sumber"
+  ],
+  "claims": [
+    {
+      "id": "c1",
+      "text": "klaim",
+      "status": "verified"
+    }
+  ],
+  "script": {
+    "hook_checklist": {},
+    "payoff_cut": true
+  },
+  "package": {
+    "title": "Judul Uji",
+    "thumbnail": null,
+    "chapters": []
+  },
+  "publish": {
+    "scheduled_at": "2026-12-05T08:00:00+07:00",
+    "made_for_kids": false,
+    "synthetic_disclosure": true,
+    "long_video_id": "long1",
+    "link_ke_long": "https://youtu.be/long1",
+    "content_hash": "abc",
+    "studio_hash": "abc",
+    "slot_conflict": false
+  },
+  "gates": {},
+  "overrides": [],
+  "metrics": {
+    "t48h": null
+  },
+  "verdict": "pending"
+}

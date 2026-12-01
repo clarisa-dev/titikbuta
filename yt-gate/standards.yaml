@@ -1,0 +1,72 @@
+# Sumber tunggal angka standar tiga channel. SKILL.md hanya merujuk id aturan.
+schema: 1
+
+stages: [idea, script, package, build, preflight, published, evaluated]
+
+channels:
+  courtsideculturetv:
+    default_short_mode: tes
+  titikbuta:
+    default_short_mode: tes
+  howcompaniesdie:
+    default_short_mode: tes
+
+shorts_modes:
+  tes:
+    payoff: boleh_terbuka
+    eval_hours: 48
+    min_views: 500
+    stayed_min: 60
+    apv_min: 80
+    comments_min: 1
+    comments_per_1000_min: 1.0
+  cliffhanger:
+    payoff: dipindah_ke_long
+    eval_hours: 168
+    requires: [long_video_id, link_ke_long]
+
+rules:
+  - id: SRC-001
+    check: claims_resolved
+    severity: block
+    stage_min: script
+  - id: PKG-001
+    check: title_lint
+    severity: warn
+    stage_min: package
+  - id: PKG-002
+    check: thumbnail_present
+    severity: block
+    stage_min: package
+    applies:
+      format: long
+  - id: SHT-001
+    check: payoff_not_cut
+    severity: block
+    stage_min: build
+    applies:
+      short_mode: tes
+  - id: SHT-002
+    check: payoff_cut_with_link
+    severity: block
+    stage_min: build
+    applies:
+      short_mode: cliffhanger
+  - id: PUB-001
+    check: studio_matches_json
+    severity: block
+    stage_min: preflight
+  - id: PUB-002
+    check: chapters_valid
+    severity: block
+    stage_min: preflight
+    applies:
+      format: long
+  - id: PUB-003
+    check: flags_explicit
+    severity: block
+    stage_min: preflight
+  - id: PUB-004
+    check: slot_free
+    severity: block
+    stage_min: preflight

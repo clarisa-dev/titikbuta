@@ -1,0 +1,6 @@
+# Dibuat 1 Des 2026 dari rancangan Upgrade #2 hasil diskusi Claude.
+name: yt_gate
+title: "YouTube Standards Gate"
+description: "Fail-closed standards gate for YouTube videos across the user's channels: preflight publish checks and 48-hour Shorts verdicts driven by standards.yaml. Use for preflight publish, vonis 48 jam, or checking a video against channel standards before upload. Dipakai juga untuk: cek standar video, gate publish, vonis Shorts."
+category: "Media"
+include_in_prompt: false
