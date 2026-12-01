@@ -1,5 +1,4 @@
 # Installed for Muse from github.com/Jakeschincariol/youtube-agent-skill (MIT, v1.0.0).
-# Source kept at ~/workspace/youtube-agent-skill-src/repo/ for updates.
 name: yt_shorts
 title: "YouTube Shorts Cutter"
 description: "Find the Shorts hiding inside a long video and write them, using the transcript to pick self-contained moments. Use for \"cut this into shorts\", \"clip this\", \"repurpose this video\", \"what should I clip\". Dipakai juga untuk: potong video panjang jadi Shorts, klip video."

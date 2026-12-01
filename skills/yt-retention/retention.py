@@ -3,6 +3,7 @@
 
     python3 retention.py retention.csv
     python3 retention.py retention.csv --transcript transcript.srt   # names what was said at each drop
+    python3 retention.py retention.csv --duration 600 --axis percent
     python3 retention.py retention.csv --json
 
 Get the file from Studio: Analytics -> a video -> Engagement -> the audience-retention chart ->
@@ -19,18 +20,57 @@ report you can act on without scrubbing the video yourself.
 """
 import csv, json, os, re, sys
 
+def parse_number(cell):
+    s = str(cell).strip().replace("%", "").replace("\u00a0", "").replace(" ", "")
+    if not s:
+        return None
+    if "," in s and "." in s:
+        if s.rfind(",") > s.rfind("."):
+            s = s.replace(".", "").replace(",", ".")
+        else:
+            s = s.replace(",", "")
+    elif "," in s:
+        parts = s.split(",")
+        # 63,7 is an Indonesian decimal; 1,234 is an English thousands group.
+        s = s.replace(",", ".") if len(parts) == 2 and len(parts[1]) != 3 else s.replace(",", "")
+    elif s.count(".") > 1:
+        s = s.replace(".", "")
+    try:
+        return float(s)
+    except ValueError:
+        return None
+
 def load_csv(path):
     rows = []
     with open(path, newline="", encoding="utf-8-sig", errors="replace") as fh:
-        for r in csv.reader(fh):
-            nums = []
-            for c in r:
-                c = c.strip().replace("%", "").replace(",", "")
-                try: nums.append(float(c))
-                except ValueError: nums.append(None)
-            vals = [n for n in nums if n is not None]
-            if len(vals) >= 2: rows.append((vals[0], vals[1]))
+        sample = fh.read(4096)
+        fh.seek(0)
+        try:
+            dialect = csv.Sniffer().sniff(sample, delimiters=",;\t")
+        except csv.Error:
+            dialect = csv.excel
+        for r in csv.reader(fh, dialect):
+            vals = [n for n in (parse_number(c) for c in r) if n is not None]
+            if len(vals) >= 2:
+                rows.append((vals[0], vals[1]))
+    if rows and max(y for _, y in rows) <= 1.5:
+        rows = [(x, y * 100.0) for x, y in rows]
     return rows
+
+def axis_is_percent(xs, dur, axis):
+    if axis == "percent":
+        return True
+    if axis == "seconds":
+        return False
+    max_x = max(xs)
+    if max_x > 100.5:
+        return False
+    if dur:
+        if abs(max_x - dur) <= max(2.0, dur * 0.05):
+            return False
+        if max_x > dur * 1.02:
+            return True
+    return True
 
 def main():
     a = sys.argv[1:]
@@ -41,11 +81,14 @@ def main():
     rows = load_csv(files[0])
     if len(rows) < 8: print("could not read at least 8 data points from that csv"); sys.exit(1)
     xs = [r[0] for r in rows]; ys = [r[1] for r in rows]
-    pct_axis = max(xs) <= 100.5
     dur = None
     if "--duration" in a: dur = float(a[a.index("--duration") + 1])
+    axis = a[a.index("--axis") + 1].lower() if "--axis" in a else "auto"
+    if axis not in {"auto", "percent", "seconds"}:
+        print("--axis must be auto, percent or seconds"); sys.exit(1)
+    pct_axis = axis_is_percent(xs, dur, axis)
     def at(x): return (x / 100.0 * dur) if (pct_axis and dur) else x
-    start = ys[0] or 100.0
+    start = ys[0] if ys[0] else 100.0
     # HOOK: the first 30 seconds, or the first 10% when the axis is a percentage and we have no duration
     cutoff = 30.0 if not pct_axis else (30.0 / dur * 100 if dur else 10.0)
     hook_end = min((y for x, y in rows if x <= cutoff), default=start)
@@ -71,7 +114,7 @@ def main():
             t = c["at_seconds"]
             near = [q[2] for q in cues if q[0] <= t + 4 and q[1] >= t - 4]
             said[str(c["from"])] = " ".join(near)[:140]
-    out = {"points": len(rows), "start": start, "hook_leak": round(hook_leak, 2),
+    out = {"points": len(rows), "axis": "percent" if pct_axis else "seconds", "start": start, "hook_leak": round(hook_leak, 2),
            "end": ys[-1], "cliffs": cliffs, "slide_per_unit": round(slide, 3), "said": said}
     if as_json: print(json.dumps(out, indent=1)); return
     print(f"\n  {files[0]}   {len(rows)} points   {ys[0]:.1f}% -> {ys[-1]:.1f}%\n")

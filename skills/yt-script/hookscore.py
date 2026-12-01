@@ -1,18 +1,17 @@
 #!/usr/bin/env python3
-"""hookscore.py - score a YouTube hook before you waste a take on it.
+"""hookscore.py - diagnostic checklist for a YouTube hook before you waste a take on it.
 
-Five properties, 0-100 each, and a verdict that is 60% the mean and 40% the weakest one. The
-weakest-link weighting is deliberate: a hook with four strong properties and one dead one is a hook
-that leaks at the dead one, and averaging hides that.
+Five properties, 0-100 each, shown as diagnostics only. The combined index is uncalibrated: it
+can help you compare drafts inside one sitting, but it is not a verdict and not a prediction.
 
-    python3 hookscore.py hooks.txt            # one hook per line, ranked
-    python3 hookscore.py --hook "one line"    # score a single hook
+    python3 hookscore.py hooks.txt            # one hook per line, ranked by diagnostic index
+    python3 hookscore.py --hook "one line"    # diagnose a single hook
     python3 hookscore.py --json hooks.txt     # machine-readable
 
 WHAT THIS CAN AND CANNOT TELL YOU. Measured against 74 real short-form hooks (first 15 seconds of
 auto-captions, top-8 and bottom-8 by views across five channels): it separates deliberately bad
 hooks from real ones well, and it separates a creator's own hits from their own misses barely at
-all. Treat a low score as a reason to look again, never a high score as a promise.
+all. Treat a missing checklist item as a reason to look again, never a high index as a promise.
 """
 import json, os, re, sys
 
@@ -20,13 +19,15 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 FORMULAS = json.load(open(os.path.join(HERE, "hooks.json")))["hooks"]
 
 FILLER = {"basically","actually","literally","just","really","very","so","kind","sort","like",
-          "guys","hey","welcome","today","video","subscribe","channel"}
+          "guys","hey","welcome","today","video","subscribe","channel",
+          "jadi","nah","ya","iya","oke","gitu","kayak","sebenarnya","intinya","teman","teman-teman"}
 VAGUE = {"amazing","incredible","insane","crazy","huge","massive","game","changer","secret",
-         "powerful","ultimate","best","revolutionary","mind","blowing","unbelievable"}
-CONCRETE = re.compile(r"\b(\d[\d,.]*\s?(%|k|m|x|s|m|h)?|\$\d|\d+\s?(second|minute|hour|day|week|month|year)s?)\b", re.I)
-YOU = re.compile(r"\b(you|your|you're|youre|yourself)\b", re.I)
-STAKE = re.compile(r"\b(lose|lost|wasting|waste|quit|fail|broke|cost|risk|before|stop|never|die|dying|dead)\b", re.I)
-CURIOSITY = re.compile(r"\b(why|how|what|which|until|before|but|nobody|almost|except|reason|actually)\b", re.I)
+         "powerful","ultimate","best","revolutionary","mind","blowing","unbelievable",
+         "terbesar","terbaik","rahasia","gila","dahsyat","mengejutkan","viral","luar","biasa"}
+CONCRETE = re.compile(r"\b(\d[\d,.]*\s?(%|k|m|x|s|m|h|rb|jt|detik|menit|jam|hari|minggu|bulan|tahun|juta|miliar|triliun|persen)?|\$\d|rp\s?\d|\d+\s?(second|minute|hour|day|week|month|year)s?)\b", re.I)
+YOU = re.compile(r"\b(you|your|you're|youre|yourself|kamu|anda|kalian|penonton)\b", re.I)
+STAKE = re.compile(r"\b(lose|lost|wasting|waste|quit|fail|broke|cost|risk|before|stop|never|die|dying|dead|bangkrut|pailit|mati|meninggal|hilang|kehilangan|rugi|kerugian|gagal|tutup|ditutup|berhenti|risiko|bahaya|utang|modal)\b", re.I)
+CURIOSITY = re.compile(r"\b(why|how|what|which|until|before|but|nobody|almost|except|reason|actually|kenapa|mengapa|bagaimana|apa|siapa|kapan|mana|tapi|tetapi|namun|padahal|ternyata|hampir|nyaris|alasan|sebab)\b", re.I)
 
 def words(t): return re.findall(r"[a-z0-9'%$.]+", t.lower())
 
@@ -37,8 +38,12 @@ def specificity(t):
     vague = sum(1 for x in w if x in VAGUE)
     filler = sum(1 for x in w if x in FILLER)
     s = 34 + nums * 22 - vague * 16 - filler * 5
-    # proper nouns that are not sentence-initial read as named things
-    s += min(18, 6 * sum(1 for x in t.split()[1:] if x[:1].isupper()))
+    # Proper nouns that are not sentence-initial read as named things. Title Case hooks
+    # capitalize nearly every word, so do not count that typography as evidence of names.
+    toks = [x.strip(".,!?;:\"'()[]") for x in t.split()]
+    capped = [x for x in toks[1:] if x[:1].isupper()]
+    if toks and len(capped) / max(1, len(toks) - 1) <= 0.6:
+        s += min(18, 6 * len(capped))
     return max(0, min(100, s))
 
 def address(t):
@@ -54,7 +59,7 @@ def curiosity(t):
     n = len(CURIOSITY.findall(t))
     q = 18 if t.strip().endswith("?") else 0
     # a hook that resolves itself has no gap left
-    closed = -18 if re.search(r"\b(because|so that|which means)\b", t, re.I) else 0
+    closed = -18 if re.search(r"\b(because|so that|which means|karena|sehingga|artinya|jadi)\b", t, re.I) else 0
     return max(0, min(100, 24 + n * 17 + q + closed))
 
 def brevity(t):
@@ -78,21 +83,30 @@ def classify(t):
 def score(t):
     parts = {n: fn(t) for n, fn in PROPS}
     vals = list(parts.values())
-    verdict = round(0.6 * (sum(vals) / len(vals)) + 0.4 * min(vals))
+    diagnostic_index = round(0.6 * (sum(vals) / len(vals)) + 0.4 * min(vals))
     name, hits = classify(t)
-    return parts, verdict, name, hits
+    return parts, diagnostic_index, name, hits
 
-def band(v): return "STRONG" if v >= 72 else "WORKABLE" if v >= 55 else "WEAK"
+def checklist(t, parts):
+    return {
+        "concrete_number_or_name": bool(CONCRETE.search(t)) or parts["SPECIFICITY"] >= 55,
+        "audience_address": bool(YOU.search(t)),
+        "stake_named": bool(STAKE.search(t)),
+        "curiosity_gap": bool(CURIOSITY.search(t)) or t.strip().endswith("?"),
+        "spoken_length_9_24_words": 9 <= len(words(t)) <= 24,
+    }
 
-def report(t, parts, verdict, name, hits):
+def report(t, parts, diagnostic_index, name, hits):
     print(f"\n  {t.strip()}")
     print(f"  {'-' * min(72, max(20, len(t.strip())))}")
     for k, v in parts.items():
         print(f"    {k:<12} {v:3d}  {'#' * (v // 5)}")
-    print(f"    {'VERDICT':<12} {verdict:3d}  {band(verdict)}")
+    print(f"    {'INDEX':<12} {diagnostic_index:3d}  diagnostic only, uncalibrated")
     print(f"    formula      {name}" + (f"  ({hits} pattern{'s' if hits != 1 else ''} matched)" if hits else "  (no formula matched - that is usually a summary, not a hook)"))
     low = min(parts, key=parts.get)
     print(f"    weakest      {low} - {FIX[low]}")
+    missing = [k for k, ok in checklist(t, parts).items() if not ok]
+    print(f"    checklist    {'all present' if not missing else 'missing: ' + ', '.join(missing)}")
 
 FIX = {
  "SPECIFICITY": "swap one adjective for a number, a name or a date",
@@ -114,16 +128,16 @@ def main():
         print(__doc__); sys.exit(1 if not a else 0)
     out = []
     for t in lines:
-        parts, verdict, name, hits = score(t)
-        out.append({"hook": t.strip(), "properties": parts, "verdict": verdict,
-                    "band": band(verdict), "formula": name, "matched": hits})
-    out.sort(key=lambda r: -r["verdict"])
+        parts, diagnostic_index, name, hits = score(t)
+        out.append({"hook": t.strip(), "properties": parts, "diagnostic_index": diagnostic_index,
+                    "calibrated": False, "checklist": checklist(t, parts), "formula": name, "matched": hits})
+    out.sort(key=lambda r: -r["diagnostic_index"])
     if as_json:
         print(json.dumps([{k: v for k, v in r.items() if k != "matched"} for r in out], indent=1)); return
     for r in out:
-        report(r["hook"], r["properties"], r["verdict"], r["formula"], r["matched"])
+        report(r["hook"], r["properties"], r["diagnostic_index"], r["formula"], r["matched"])
     if len(out) > 1:
-        print(f"\n  winner: {out[0]['hook'].strip()}  ({out[0]['verdict']}, {out[0]['band']})\n")
+        print(f"\n  highest diagnostic index: {out[0]['hook'].strip()}  ({out[0]['diagnostic_index']}, uncalibrated)\n")
 
 if __name__ == "__main__":
     main()

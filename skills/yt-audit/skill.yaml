@@ -1,5 +1,4 @@
 # Installed for Muse from github.com/Jakeschincariol/youtube-agent-skill (MIT, v1.0.0).
-# Source kept at ~/workspace/youtube-agent-skill-src/repo/ for updates.
 name: yt_audit
 title: "YouTube Channel Audit"
 description: "Audit a YouTube channel end to end - packaging, consistency, the first fifteen seconds, and what to fix first. Use for \"audit my channel\", \"why isn't my channel growing\", \"review my videos\", or a pasted channel URL. Dipakai juga untuk: audit channel, kenapa channel tidak berkembang, review video."

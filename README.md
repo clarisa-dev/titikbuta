@@ -25,10 +25,14 @@ Sumber: 12 skill awal dari youtube-agent-skill (Jakeschincariol, MIT, v1.0.0), d
 
 ## Cara pakai
 
-Skill aktif tinggal di `~/workspace/custom-skills/`; repo ini adalah salinan berversi untuk dibagikan dan dirawat. Untuk memasang: salin folder skill ke `~/workspace/custom-skills/`, lalu agent memilihnya sendiri dari deskripsi di `skill.yaml`.
+Skill aktif tinggal di folder custom skills agent; repo ini adalah salinan publik berversi yang sudah dibersihkan dari ID profil browser dan metadata internal. Untuk memasang: salin folder skill ke folder custom skills agent, lalu agent memilihnya sendiri dari deskripsi di `skill.yaml`.
 
 ## Aturan repo
 
-- Ubah skill di `~/workspace/custom-skills/` dulu, uji jalan, baru salin ke repo dan commit.
+- Ubah skill aktif dulu, uji jalan, baru salin ke repo dan commit. Salinan publik tidak memuat ID profil browser, evidence handle internal, atau catatan perbaikan internal.
 - Aturan baru hasil bedah/riset masuk ke SKILL.md skill terkait, bukan ke README.
 - Tool Python diuji sebelum commit (`python3 <tool>.py --help` atau run contoh di SKILL.md).
+
+## Lisensi
+
+MIT. Lihat `LICENSE`. Dua belas skill awal berasal dari youtube-agent-skill (Jakeschincariol, MIT, v1.0.0); skill lokal tambahan diterbitkan dengan lisensi yang sama.

@@ -9,8 +9,8 @@ python3 ~/workspace/custom-skills/yt-viral/swipe.py collected.json --min 2.0
 
 ## Collecting the input
 
-You need at least **four videos per channel** or a median means nothing, and the tool will skip the
-channel and tell you it did. Collect them from the public channel page with the browser tools, or from a manual list the user pastes.
+You need at least **four videos per channel-format group** or a median means nothing, and the tool will skip the
+group and tell you it did. Shorts and long videos are not mixed into one median when duration is present. Collect them from the public channel page with the browser tools, or from a manual list the user pastes.
 
 ```json
 [{"channel":"...","title":"...","views":412000,"url":"...","duration":613}]

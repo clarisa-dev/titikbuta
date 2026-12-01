@@ -1,5 +1,4 @@
 # Installed for Muse from github.com/Jakeschincariol/youtube-agent-skill (MIT, v1.0.0).
-# Source kept at ~/workspace/youtube-agent-skill-src/repo/ for updates.
 name: yt_edit
 title: "YouTube Edit Decision List"
 description: "Turn a raw recording's transcript into an edit decision list - dead air, filler cues and retakes, with timecodes. Use for \"edit this\", \"cut the dead space\", \"tighten this video\", \"I rambled\", or any request to shorten footage from a transcript. Dipakai juga untuk: edit video dari transkrip, potong dead air, rapikan video."

@@ -20,10 +20,15 @@ from deadair import load, parse_ts  # noqa: E402  (same parser, one implementati
 STOP = set("the a an of for to in on and or is are was were be been with this that it as at by from "
            "you your i my we our they them he she but so if then than there here what which who how "
            "when where why not no yes do does did just really very like about into over out up down "
-           "can could will would should have has had get got make made go going went one two".split())
+           "can could will would should have has had get got make made go going went one two "
+           "yang dan atau dari untuk dengan adalah ini itu tidak akan pada dalam sebagai juga sudah "
+           "karena ketika setelah sebelum menjadi oleh saat lagi masih hanya saja ada bisa harus "
+           "lebih sangat para mereka dia kami kita saya anda kamu kenapa bagaimana apa siapa kapan "
+           "dimana mana bila jika kalau namun tetapi tapi lalu kemudian sejak sampai tentang antara "
+           "terhadap menjadi merupakan tersebut mereka nya pun lah kah".split())
 
 def keywords(text):
-    return {w for w in re.findall(r"[a-z']{4,}", text.lower()) if w not in STOP}
+    return {w for w in re.findall(r"[a-z0-9']{3,}", text.lower()) if w not in STOP}
 
 def mmss(t):
     t = int(t); h, m, s = t // 3600, (t % 3600) // 60, t % 60
@@ -57,8 +62,11 @@ def main():
     for n, t in enumerate(picked):
         end = picked[n + 1] if n + 1 < len(picked) else dur
         text = " ".join(c[2] for c in cues if c[0] >= t and c[1] <= end)
-        kw = [w for w in keywords(text)]
-        kw.sort(key=lambda w: -text.lower().count(w))
+        counts = {}
+        for w in re.findall(r"[a-z0-9']{3,}", text.lower()):
+            if w not in STOP:
+                counts[w] = counts.get(w, 0) + 1
+        kw = sorted(counts, key=lambda w: (-counts[w], w))
         title = " ".join(w.capitalize() for w in kw[:3]) or "Section"
         chapters.append({"start": round(t, 2), "label": mmss(t), "draft_title": title,
                          "seconds": round(end - t, 2)})

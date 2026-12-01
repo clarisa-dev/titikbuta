@@ -14,7 +14,7 @@ runtime you would land on, and you apply it in whatever editor you use. Nothing 
 """
 import json, os, re, sys
 
-FILLER_ONLY = re.compile(r"^[\s,.-]*((um+|uh+|er+|ah+|so|okay|ok|right|yeah|like|anyway|basically|"
+FILLER_ONLY = re.compile(r"^[\s,.-]*((um+|uh+|er+|ah+|eh+|anu|so|okay|ok|oke|right|yeah|ya|iya|nah|jadi|gitu|kayak|like|anyway|basically|"
                          r"actually|you know|i mean|let me see|hold on)[\s,.-]*)+$", re.I)
 
 def parse_ts(s):
@@ -22,21 +22,40 @@ def parse_ts(s):
     p = s.split(":")
     return int(p[0]) * 3600 + int(p[1]) * 60 + float(p[2]) if len(p) == 3 else int(p[0]) * 60 + float(p[1])
 
+def _clean_cue_text(lines):
+    text = " ".join(x.strip() for x in lines if x.strip())
+    text = re.sub(r"<[^>]+>", " ", text)
+    return re.sub(r"\s+", " ", text).strip()
+
 def load(path):
     raw = open(path, encoding="utf-8", errors="replace").read()
     if path.endswith(".json"):
         d = json.loads(raw)
         segs = d.get("segments", d if isinstance(d, list) else [])
         return [(float(s["start"]), float(s["end"]), (s.get("text") or "").strip()) for s in segs]
-    cues, cur = [], None
-    for line in raw.splitlines():
-        m = re.match(r"\s*(\d[\d:.,]+)\s*-->\s*(\d[\d:.,]+)", line)
-        if m:
-            cur = [parse_ts(m.group(1)), parse_ts(m.group(2)), []]
-            cues.append(cur)
-        elif cur is not None and line.strip() and not line.strip().isdigit():
-            cur[2].append(line.strip())
-    return [(a, b, " ".join(t)) for a, b, t in cues if t]
+    cues = []
+    blocks = re.split(r"\n\s*\n", raw.strip())
+    for block in blocks:
+        lines = [x.strip() for x in block.splitlines() if x.strip()]
+        if not lines:
+            continue
+        head = lines[0].upper()
+        if head.startswith("WEBVTT") or head.startswith("NOTE") or head in {"STYLE", "REGION"}:
+            continue
+        ts_idx = None
+        start = end = None
+        for i, line in enumerate(lines):
+            m = re.match(r"\s*(\d[\d:.,]+)\s*-->\s*(\d[\d:.,]+)", line)
+            if m:
+                ts_idx = i
+                start, end = parse_ts(m.group(1)), parse_ts(m.group(2))
+                break
+        if ts_idx is None:
+            continue
+        text = _clean_cue_text(lines[ts_idx + 1:])
+        if text:
+            cues.append((start, end, text))
+    return cues
 
 def norm(t): return re.sub(r"[^a-z ]", "", t.lower()).split()
 

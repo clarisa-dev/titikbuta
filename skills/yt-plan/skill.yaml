@@ -1,5 +1,4 @@
 # Installed for Muse from github.com/Jakeschincariol/youtube-agent-skill (MIT, v1.0.0).
-# Source kept at ~/workspace/youtube-agent-skill-src/repo/ for updates.
 name: yt_plan
 title: "YouTube Content Plan"
 description: "Plan a week or a month of YouTube uploads - what to post, when, and in what order, sized to the creator's actual capacity. Use for \"plan my week\", \"content calendar\", \"what should I post\", \"I have no idea what to make next\". Dipakai juga untuk: rencana konten mingguan atau bulanan, kalender upload."

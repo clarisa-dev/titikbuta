@@ -16,11 +16,19 @@ import json, re, sys, os
 
 DESKTOP, MOBILE, HARD = 60, 40, 100
 VAGUE = {"amazing","incredible","insane","crazy","huge","massive","ultimate","best","powerful",
-         "secret","revolutionary","mindblowing","epic","perfect","complete","everything"}
+         "secret","revolutionary","mindblowing","epic","perfect","complete","everything",
+         "terbesar","terbaik","rahasia","gila","dahsyat","mengejutkan","viral","luar","biasa"}
 STOP = {"the","a","an","of","for","to","in","on","and","or","is","are","with","your","you","my","i",
-        "this","that","it","how","what","why"}
+        "this","that","it","how","what","why",
+        "yang","dan","atau","di","ke","dari","untuk","dengan","ini","itu","adalah","pada","dalam",
+        "sebagai","juga","sudah","karena","ketika","setelah","sebelum","oleh","saat","lagi","masih",
+        "hanya","saja","ada","bisa","harus","lebih","sangat","para","mereka","dia","kami","kita",
+        "saya","anda","kamu","kenapa","bagaimana","apa","siapa","kapan","dimana","mana","bila",
+        "jika","kalau","namun","tetapi","tapi","lalu","kemudian","sejak","sampai","tentang","antara",
+        "terhadap","menjadi","merupakan","tersebut","pun","lah","kah","nya"}
 
-def words(t): return re.findall(r"[a-z0-9']+", t.lower())
+def words(t):
+    return [w.replace(",", ".") for w in re.findall(r"[a-z0-9]+(?:[.,][0-9]+)?", t.lower())]
 
 def check(title, thumb=None):
     t = title.strip()
@@ -32,7 +40,7 @@ def check(title, thumb=None):
     if n > MOBILE:
         head = t[:MOBILE].rsplit(" ", 1)[0]
         issues.append(("mobile", f'a mobile feed shows about "{head}..." - check the subject survives'))
-    caps = [w for w in t.split() if len(w) > 2 and w.isupper()]
+    caps = [w for w in t.split() if len(re.sub(r"[^A-Za-z]", "", w)) > 2 and re.sub(r"[^A-Za-z]", "", w).isupper()]
     if len(caps) > 2: issues.append(("shouting", f"{len(caps)} all-caps words - two is the ceiling before it reads as spam"))
     elif caps: good.append(f"{len(caps)} all-caps word for emphasis")
     v = [w for w in words(t) if w in VAGUE]

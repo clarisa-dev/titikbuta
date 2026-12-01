@@ -6,14 +6,14 @@ Bedah video kompetitor yang sudah terbukti jutaan views, lalu ubah polanya jadi 
 
 ```bash
 # Transkrip publik saja cukup untuk hook; unduh caption, bukan videonya
-~/workspace/.venv-ytdlp/bin/yt-dlp --skip-download --write-auto-subs \
+yt-dlp --skip-download --write-auto-subs \
   --sub-langs "en-orig,id-orig" --sub-format vtt -o "%(id)s" <url>
 # Frame hook bila perlu cek visual: 65 detik pertama, resolusi terendah
-~/workspace/.venv-ytdlp/bin/yt-dlp -f "worstvideo+worstaudio/worst" \
+yt-dlp -f "worstvideo+worstaudio/worst" \
   --download-sections "*0-65" -o "hook-%(id)s.%(ext)s" <url>
 ```
 
-Kerja di `~/workspace/tmp-check/bedah-kompetitor/`; hapus file unduhan setelah laporan selesai. Views wajib diverifikasi dari data publik (yt-dlp `view_count`), bukan dari judul artikel.
+Kerja di `bedah-kompetitor/`; hapus file unduhan setelah laporan selesai. Views wajib diverifikasi dari data publik (yt-dlp `view_count`), bukan dari judul artikel.
 
 ## Yang dibaca dari tiap video
 
@@ -33,4 +33,4 @@ Kerja di `~/workspace/tmp-check/bedah-kompetitor/`; hapus file unduhan setelah l
 
 ## Output
 
-Laporan bedah ke `~/workspace/youtube/bedah-kompetitor-YYYY-MM-DD.md`: tabel sampel + views terverifikasi, hook 0–15 detik per video, pola bersama, yang tidak ditiru, penerapan ke paket berikutnya. Aturan baru yang lolos bedah dicatat ke MEMORY.md sebagai ATM. Akhiri dengan pertanyaan: **ship it, or change it?**
+Laporan bedah ke `reports/bedah-kompetitor-YYYY-MM-DD.md`: tabel sampel + views terverifikasi, hook 0–15 detik per video, pola bersama, yang tidak ditiru, penerapan ke paket berikutnya. Aturan baru yang lolos bedah dicatat ke memori proyek sebagai ATM. Akhiri dengan pertanyaan: **ship it, or change it?**

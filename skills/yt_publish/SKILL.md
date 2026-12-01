@@ -14,7 +14,7 @@
 
 - Open YouTube Studio in the browser profile for that channel and read the channel name in Studio before uploading.
 
-- Use one browser profile per channel because profiles isolate YouTube sessions. Use p60a133bee5ce for CourtsideCultureTV, p3a2415f967be for TITIK BUTA and pb382e8ec84e3 for How Companies Die, each verified on 18 Nov 2026 to hold only that channel session.
+- Use one browser profile per channel because profiles isolate YouTube sessions. Use the profile assigned to that channel in your local setup, and verify in Studio that it holds only that channel session before uploading.
 
 - A sign-in does not travel between browser windows even on the same profile. Run the upload in the exact browser window where the user signed in, and do not open a second upload window on the same profile expecting the session to follow.
 

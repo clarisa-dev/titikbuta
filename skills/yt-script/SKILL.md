@@ -5,8 +5,8 @@ One idea into a script somebody finishes.
 Two tools live in this folder and both actually run. Use them. Do not eyeball the hook.
 
 ```bash
-python3 ~/workspace/custom-skills/yt-script/hookscore.py hooks.txt              # rank your hook options
-python3 ~/workspace/custom-skills/yt-script/hookscore.py --hook "one line"      # score a single one
+python3 ~/workspace/custom-skills/yt-script/hookscore.py hooks.txt              # diagnose hook options
+python3 ~/workspace/custom-skills/yt-script/hookscore.py --hook "one line"      # diagnose a single one
 ```
 
 ## Before you write
@@ -25,7 +25,7 @@ python3 ~/workspace/custom-skills/yt-script/hookscore.py --hook "one line"      
 click the title promised, open a question the viewer cannot close, and prove the payoff exists.
 
 1. **Hook.** Write FIVE against [the 21 formulas](hooks.json), run them through `~/workspace/custom-skills/yt-script/hookscore.py`,
-   keep the top two, and show the user both with their scores. Never hand over one hook.
+   use the checklist to repair missing elements, keep the top two by judgement, and show the user both with their diagnostic panels. The index is uncalibrated, not a verdict. Never hand over one hook.
 2. **The turn** (0:15-0:45). Say what the video is going to do, in one sentence, and start doing it.
    No channel intro, no "before we get started", no subscribe pitch. Those are the single most
    common cause of the 0:30 cliff.
@@ -37,7 +37,7 @@ click the title promised, open a question the viewer cannot close, and prove the
 
 ## What to hand back
 
-- the two best hooks with their scored panels
+- the two best hooks with their diagnostic panels
 - the script, beat by beat, with `[ON SCREEN: ...]` on every beat
 - the runtime estimate at 150 words per minute
 - one line naming which formula the winning hook used and why it fits this idea

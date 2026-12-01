@@ -1,5 +1,4 @@
 # Installed for Muse from github.com/Jakeschincariol/youtube-agent-skill (MIT, v1.0.0).
-# Source kept at ~/workspace/youtube-agent-skill-src/repo/ for updates.
 name: yt_retention
 title: "YouTube Retention Reader"
 description: "Read a YouTube Studio audience-retention export and find where viewers actually leave, then say what to change. Use for \"why do people stop watching\", \"my retention is bad\", a pasted retention chart or CSV, or \"fix my pacing\". Dipakai juga untuk: analisa retensi penonton, kenapa penonton berhenti menonton."
